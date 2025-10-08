@@ -1,0 +1,24 @@
+<h2>Pay ₹{{ amount }}</h2>
+<button id="rzp-button1">Pay Now</button>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  var options = {
+      "key": "{{ razorpay_key }}",
+      "amount": "{{ amount|floatformat:0 }}00",
+      "currency": "INR",
+      "name": "Application Fee",
+      "description": "₹50 Application Fee",
+      "order_id": "{{ payment.id }}",
+      "handler": function (response){
+          alert("Payment successful! Payment ID: " + response.razorpay_payment_id);
+          window.location.href = "/success/"; // redirect to success page
+      },
+      "theme": {"color": "#528FF0"}
+  };
+  var rzp1 = new Razorpay(options);
+  document.getElementById('rzp-button1').onclick = function(e){
+      rzp1.open();
+      e.preventDefault();
+  }
+</script>
